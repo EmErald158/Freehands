@@ -1,769 +1,817 @@
 <!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Freehands (프리핸즈) - 비오는날에도 두손은 자유롭게</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Pretendard & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#F4F8FF',
-              100: '#E5EEFF',
-              200: '#C5DAFF',
-              500: '#1D63ED',
-              600: '#1550C7',
-              800: '#0F4C81',
-              900: '#0A3257',
-            }
-          },
-          fontFamily: {
-            sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <title>프리핸즈 (Freehands) — 비오는날에도 두손은 자유롭게</title>
   <style>
-    /* 스크롤 등장 애니메이션 */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* 빗방울 배경 애니메이션 */
-    @keyframes rainFall {
-      0% { transform: translateY(-20px) translateX(0); opacity: 0; }
-      30% { opacity: 0.6; }
-      100% { transform: translateY(140px) translateX(-18px); opacity: 0; }
-    }
-    .rain-drop {
-      animation: rainFall 1.8s infinite linear;
+    :root {
+      --primary: #1D63ED;
+      --primary-dark: #0F4C81;
+      --primary-light: #EBF3FF;
+      --bg: #FFFFFF;
+      --surface: #F6F9FF;
+      --text: #111827;
+      --text-muted: #4B5563;
+      --border: #DCE7FA;
+      --radius: 16px;
     }
 
-    /* 둥둥 떠있는 부유 애니메이션 */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .float-anim {
-      animation: floatSlow 3.5s ease-in-out infinite;
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* 상단 네비게이션 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .lang-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* 공통 섹션 스타일 */
+    section {
+      padding: 76px 20px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin-bottom: 40px;
+      word-break: keep-all;
+    }
+
+    /* ① 첫 화면 (Hero) */
+    .hero {
+      background: linear-gradient(180deg, #EBF3FF 0%, #FFFFFF 100%);
+      text-align: center;
+      padding: 96px 20px 84px;
+    }
+
+    .hero-keywords {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .keyword-pill {
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(29, 99, 237, 0.06);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero .slogan {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .hero .subtext {
+      max-width: 580px;
+      margin: 0 auto 34px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      word-break: keep-all;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 15px 32px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(29, 99, 237, 0.25);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    /* 카드 그리드 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(15, 76, 129, 0.04);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      word-break: keep-all;
+    }
+
+    /* ② 우리가 해결하는 불편 */
+    .problem-section {
+      background: var(--surface);
+    }
+
+    /* ③ 서비스 기능 3가지 */
+    .feature-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* ④ 요금제 */
+    .pricing-section {
+      background: var(--surface);
+    }
+
+    .price-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 12px 28px rgba(29, 99, 237, 0.14);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .price-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .price-amount {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text);
+      margin: 10px 0 16px;
+    }
+
+    .price-amount span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .price-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .price-list li {
+      padding: 7px 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .price-list li::before {
+      content: "✓ ";
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* ⑤ 문의하기 */
+    .contact-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px;
+      box-shadow: 0 8px 24px rgba(15, 76, 129, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* 푸터 */
+    footer {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      opacity: 0.88;
+      margin-top: 6px;
+    }
+
+    /* 모바일 반응형 */
+    @media (max-width: 768px) {
+      .nav-links a {
+        display: none;
+      }
+
+      .hero {
+        padding: 72px 18px 64px;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero .slogan {
+        font-size: 1.2rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 24px 18px;
+      }
     }
   </style>
 </head>
-<body class="bg-white text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+<body>
 
-  <!-- 1. 상단 네비게이션 바 -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-brand-100 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-      <!-- 브랜드 로고 -->
-      <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-10 h-10 rounded-xl bg-brand-500 text-white flex items-center justify-center shadow-md shadow-brand-500/30 group-hover:bg-brand-600 transition">
-          <!-- 우산 + 핸즈프리 심볼 SVG -->
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.485-9.485A8.5 8.5 0 003.515 11.515h16.97zM12 11.5v5.5a2.5 2.5 0 01-5 0" />
-          </svg>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-brand-800 leading-none">
-            Freehands
-          </span>
-          <span class="text-xs font-bold text-brand-500 tracking-wider mt-0.5">프리핸즈</span>
-        </div>
-      </a>
-
-      <!-- 데스크톱 메뉴 -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-slate-600">
-        <a href="#problem" class="hover:text-brand-500 transition py-2">문제점</a>
-        <a href="#solution" class="hover:text-brand-500 transition py-2">솔루션</a>
-        <a href="#keywords" class="hover:text-brand-500 transition py-2">핵심가치</a>
-        <a href="#target" class="hover:text-brand-500 transition py-2">타깃</a>
-        <a href="#simulator" class="px-4 py-2.5 rounded-full bg-brand-500 text-white hover:bg-brand-600 shadow-sm transition">
-          체험하기
-        </a>
+  <!-- 상단 네비게이션 + 한국어/English 전환 버튼 -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo">프리핸즈 <span>Freehands</span></a>
+      <nav class="nav-links">
+        <a href="#problem" data-i18n="nav_problem">해결하는 불편</a>
+        <a href="#features" data-i18n="nav_features">서비스 기능</a>
+        <a href="#pricing" data-i18n="nav_pricing">요금제</a>
+        <a href="#contact" data-i18n="nav_contact">문의하기</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button>
       </nav>
-
-      <!-- 모바일 메뉴 버튼 -->
-      <button id="mobileMenuBtn" aria-label="메뉴 열기" class="md:hidden p-2.5 rounded-xl text-brand-800 hover:bg-brand-50 transition">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- 모바일 드롭다운 네비게이션 -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-brand-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
-      <a href="#problem" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-500">문제점</a>
-      <a href="#solution" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-500">솔루션</a>
-      <a href="#keywords" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-500">핵심가치</a>
-      <a href="#target" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-500">타깃</a>
-      <a href="#simulator" class="mobile-link block px-4 py-3 rounded-xl font-bold text-center bg-brand-500 text-white mt-2">체험하기</a>
     </div>
   </header>
 
-  <!-- 2. 히어로 섹션 -->
-  <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
-    <!-- 배경 장식 원형 그래픽 -->
-    <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-200/40 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-40 -left-24 w-80 h-80 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- ① 첫 화면 (회사 이름, 슬로건, 시작하기 버튼) -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-keywords">
+        <span class="keyword-pill" data-i18n="kw1">#편리한</span>
+        <span class="keyword-pill" data-i18n="kw2">#유용한</span>
+        <span class="keyword-pill" data-i18n="kw3">#자유로운</span>
+      </div>
+      <h1>프리핸즈 · Freehands</h1>
+      <p class="slogan" data-i18n="hero_slogan">“비오는날에도 두손은 자유롭게”</p>
+      <p class="subtext" data-i18n="hero_sub">
+        우산을 썼을 때의 불편함을 인체공학적 우산고정장치로 해결합니다. 남녀노소 모든 사람들의 비 오는 일상을 더 가볍고 자유롭게 바꿉니다.
+      </p>
+      <div class="cta-group">
+        <button class="btn-primary" onclick="handleStart()" data-i18n="btn_start">시작하기</button>
+        <a href="#features" class="btn-outline" data-i18n="btn_learn">기능 살펴보기</a>
+      </div>
+    </div>
+  </section>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <!-- 좌측 텍스트 영역 -->
-        <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-brand-200 shadow-sm mb-6">
-            <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse"></span>
-            <span class="text-xs sm:text-sm font-bold text-brand-800">혁신적인 우산 고정장치 프로젝트 · 프리핸즈</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-tight tracking-tight mb-6">
-            “<span class="text-brand-500">비오는날</span>에도<br />
-            <span class="relative inline-block">
-              <span class="relative z-10 text-brand-800">두손은 자유롭게</span>
-              <span class="absolute bottom-1 left-0 w-full h-3.5 bg-brand-200/70 -z-0 rounded"></span>
-            </span>”
-          </h1>
-
-          <p class="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
-            우산 썼을 때의 불편을 <strong class="text-brand-800 font-bold">스마트 우산 고정장치</strong>로 해결합니다.<br class="hidden sm:inline" />
-            더 이상 한 손에 우산을 쥐느라 짐을 놓치거나 스마트폰을 떨어뜨리지 마세요.
-          </p>
-
-          <!-- CTA 버튼 -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            <a href="#solution" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-base sm:text-lg shadow-lg shadow-brand-500/30 transition transform hover:-translate-y-0.5 text-center">
-              아이디어 자세히 보기
-            </a>
-            <a href="#simulator" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-brand-50 text-brand-800 border-2 border-brand-200 font-bold text-base sm:text-lg transition flex items-center justify-center gap-2">
-              <span>간편 체험 시뮬레이터</span>
-              <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
-          </div>
-
-          <!-- 핵심 키워드 뱃지 요약 -->
-          <div class="mt-10 pt-8 border-t border-slate-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-6 text-sm font-bold text-slate-600">
-            <span class="flex items-center gap-1.5"><span class="text-brand-500">✔</span> #편리한_일상</span>
-            <span class="flex items-center gap-1.5"><span class="text-brand-500">✔</span> #유용한_고정설계</span>
-            <span class="flex items-center gap-1.5"><span class="text-brand-500">✔</span> #자유로운_두손</span>
-          </div>
+  <!-- ② 우리가 해결하는 불편 -->
+  <section id="problem" class="problem-section">
+    <div class="container">
+      <span class="section-badge" data-i18n="prob_badge">PROBLEM</span>
+      <h2 class="section-title" data-i18n="prob_title">우리가 해결하는 불편</h2>
+      <p class="section-desc" data-i18n="prob_desc">
+        비 오는 날 한 손으로 우산대를 계속 쥐고 있어야 해서 생기는 일상의 제약을 해결합니다.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">01</div>
+          <h3 data-i18n="prob1_t">짐을 들기 어려운 한 손 제약</h3>
+          <p data-i18n="prob1_d">가방, 장바구니, 유모차, 책가방을 들고 이동할 때 우산까지 손으로 잡아야 해 이동이 번거롭습니다.</p>
         </div>
-
-        <!-- 우측 비주얼 일러스트 카드 (CSS & SVG 기반 그래픽) -->
-        <div class="lg:col-span-5">
-          <div class="relative bg-gradient-to-br from-brand-500 to-brand-800 rounded-3xl p-8 text-white shadow-2xl shadow-brand-800/25 overflow-hidden float-anim">
-            <!-- 빗방울 효과 -->
-            <div class="absolute top-4 left-12 w-0.5 h-5 bg-white/40 rounded-full rain-drop" style="animation-delay: 0.1s;"></div>
-            <div class="absolute top-2 left-32 w-0.5 h-6 bg-white/50 rounded-full rain-drop" style="animation-delay: 0.6s;"></div>
-            <div class="absolute top-6 right-16 w-0.5 h-5 bg-white/40 rounded-full rain-drop" style="animation-delay: 1.1s;"></div>
-            <div class="absolute top-3 right-36 w-0.5 h-4 bg-white/30 rounded-full rain-drop" style="animation-delay: 0.4s;"></div>
-
-            <div class="relative z-10 flex flex-col items-center text-center">
-              <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wider uppercase mb-4">
-                FREEHANDS CONCEPT
-              </span>
-
-              <!-- 우산 + 고정장치 + 자유로운 두 손 일러스트 SVG -->
-              <div class="w-56 h-56 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/20 mb-6 relative">
-                <svg class="w-44 h-44" viewBox="0 0 200 200" fill="none">
-                  <!-- 우산 캐노피 -->
-                  <path d="M30 85C30 45 61 20 100 20C139 20 170 45 170 85C153 77 136 77 123 85C108 77 92 77 77 85C64 77 47 77 30 85Z" fill="#FFFFFF"/>
-                  <path d="M100 20C120 20 135 45 135 81C124 77 112 77 100 81V20Z" fill="#E5EEFF"/>
-                  <!-- 우산대 -->
-                  <rect x="97" y="80" width="6" height="75" rx="3" fill="#FFFFFF"/>
-                  <!-- 프리핸즈 핵심 고정 클램프 장치 -->
-                  <rect x="76" y="112" width="48" height="22" rx="8" fill="#38BDF8" stroke="#FFFFFF" stroke-width="3"/>
-                  <circle cx="100" cy="123" r="4" fill="#0F4C81"/>
-                  <!-- 어깨/가방 스트랩 연결 표현 -->
-                  <path d="M55 142C68 128 132 128 145 142" stroke="#93C5FD" stroke-width="6" stroke-linecap="round" stroke-dasharray="6 6"/>
-                  <!-- 자유로운 양손 아이콘 표시 -->
-                  <circle cx="64" cy="166" r="14" fill="#FFFFFF" fill-opacity="0.2"/>
-                  <text x="64" y="171" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold">✋</text>
-                  <circle cx="136" cy="166" r="14" fill="#FFFFFF" fill-opacity="0.2"/>
-                  <text x="136" y="171" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold">🤚</text>
-                </svg>
-              </div>
-
-              <h3 class="text-xl font-extrabold mb-1">우산 고정장치 솔루션</h3>
-              <p class="text-brand-100 text-sm">가방 끈 · 어깨 스트랩 어디든 3초 만에 단단히 고정!</p>
-            </div>
-          </div>
+        <div class="card">
+          <div class="icon-box">02</div>
+          <h3 data-i18n="prob2_t">스마트폰 및 양손 작업 불가</h3>
+          <p data-i18n="prob2_d">길 찾기, 결제, 메시지 확인 등 스마트폰을 쓰거나 두 손을 동시에 사용해야 할 때마다 우산이 흔들립니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">03</div>
+          <h3 data-i18n="prob3_t">장시간 파지로 인한 손목 피로</h3>
+          <p data-i18n="prob3_d">바람이 불거나 오래 걸을 때 우산 손잡이를 꽉 쥐느라 손과 팔에 피로가 쉽게 쌓입니다.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. 문제 제기 섹션 (Why Freehands?) -->
-  <section id="problem" class="py-20 sm:py-28 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <span class="text-brand-500 font-extrabold text-sm tracking-wider uppercase">WHY FREEHANDS?</span>
-        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2 mb-4">
-          비 오는 날, 왜 항상 <span class="text-brand-500">손이 모자랄까요?</span>
-        </h2>
-        <p class="text-slate-600 text-base sm:text-lg">
-          한 손으로 우산 손잡이를 계속 쥐고 있어야 하기 때문에<br class="hidden sm:inline" />
-          일상의 사소한 행동조차 큰 불편함이 됩니다.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <!-- 카드 1 -->
-        <div class="reveal bg-brand-50/70 border border-brand-100 rounded-3xl p-8 hover:shadow-xl hover:border-brand-200 transition duration-300">
-          <div class="w-14 h-14 rounded-2xl bg-white text-brand-500 flex items-center justify-center shadow-sm mb-6 text-2xl font-bold">
-            🛍️
-          </div>
-          <div class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold mb-3">불편함 01</div>
-          <h3 class="text-xl font-extrabold text-slate-900 mb-3">짐 들기 어려움</h3>
-          <p class="text-slate-600 leading-relaxed">
-            장바구니, 전공 서적, 택배 상자, 커피까지 한 손만으로 모든 짐을 감당해야 해 물건을 떨어뜨리거나 비에 젖기 쉽습니다.
-          </p>
+  <!-- ③ 서비스 기능 3가지 -->
+  <section id="features">
+    <div class="container">
+      <span class="section-badge" data-i18n="feat_badge">FEATURES</span>
+      <h2 class="section-title" data-i18n="feat_title">프리핸즈 핵심 기능 3가지</h2>
+      <p class="section-desc" data-i18n="feat_desc">
+        모든 사람들이 쉽고 안전하게 사용할 수 있도록 설계된 우산고정장치 솔루션입니다.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="feature-tag" data-i18n="feat1_tag">편리한 (Convenient)</span>
+          <h3 data-i18n="feat1_t">원터치 3초 탈부착 클램프</h3>
+          <p data-i18n="feat1_d">기존에 가지고 있는 일반 장우산·접이식 우산에 도구 없이 3초 만에 단단하게 결합되고 분리됩니다.</p>
         </div>
-
-        <!-- 카드 2 -->
-        <div class="reveal bg-brand-50/70 border border-brand-100 rounded-3xl p-8 hover:shadow-xl hover:border-brand-200 transition duration-300" style="transition-delay: 100ms;">
-          <div class="w-14 h-14 rounded-2xl bg-white text-brand-500 flex items-center justify-center shadow-sm mb-6 text-2xl font-bold">
-            📱
-          </div>
-          <div class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold mb-3">불편함 02</div>
-          <h3 class="text-xl font-extrabold text-slate-900 mb-3">스마트폰 · 지갑 사용 불편</h3>
-          <p class="text-slate-600 leading-relaxed">
-            길 찾기, 메시지 답장, 대중교통 카드 태그, 지갑에서 카드를 꺼낼 때마다 우산을 어깨에 끼우느라 우산이 기울어집니다.
-          </p>
+        <div class="card">
+          <span class="feature-tag" data-i18n="feat2_tag">유용한 (Useful)</span>
+          <h3 data-i18n="feat2_t">360도 각도·높이 자유 조절</h3>
+          <p data-i18n="feat2_d">비바람 방향과 사용자 키에 맞춰 우산 각도와 높이를 손쉽게 고정해 비를 빈틈없이 막아줍니다.</p>
         </div>
-
-        <!-- 카드 3 -->
-        <div class="reveal bg-brand-50/70 border border-brand-100 rounded-3xl p-8 hover:shadow-xl hover:border-brand-200 transition duration-300" style="transition-delay: 200ms;">
-          <div class="w-14 h-14 rounded-2xl bg-white text-brand-500 flex items-center justify-center shadow-sm mb-6 text-2xl font-bold">
-            💪
-          </div>
-          <div class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold mb-3">불편함 03</div>
-          <h3 class="text-xl font-extrabold text-slate-900 mb-3">장시간 손목 · 팔 피로</h3>
-          <p class="text-slate-600 leading-relaxed">
-            바람이 불거나 오래 걸을수록 우산 무게와 풍압이 한쪽 손목과 팔에만 집중되어 쉽게 피로해지고 통증을 유발합니다.
-          </p>
+        <div class="card">
+          <span class="feature-tag" data-i18n="feat3_tag">자유로운 (Free)</span>
+          <h3 data-i18n="feat3_t">초경량 양손 해방 스트랩 구조</h3>
+          <p data-i18n="feat3_d">가방 어깨끈이나 전용 하네스에 무게를 분산시켜 두 손이 완전히 자유로운 상태로 활동할 수 있습니다.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. 솔루션 & 제품 컨셉 섹션 (Our Solution) -->
-  <section id="solution" class="py-20 sm:py-28 bg-brand-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <span class="text-brand-500 font-extrabold text-sm tracking-wider uppercase">OUR SOLUTION</span>
-        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2 mb-4">
-          프리핸즈 <span class="text-brand-500">우산 고정장치</span>의 작동 원리
-        </h2>
-        <p class="text-slate-600 text-base sm:text-lg">
-          가방 끈이나 전용 웨어러블 스트랩에 우산대를 견고하게 결속시켜<br class="hidden sm:inline" />
-          손을 대지 않고도 안정적인 우산 각도를 유지합니다.
-        </p>
-      </div>
-
-      <!-- 다이어그램 + 3단계 프로세스 -->
-      <div class="grid lg:grid-cols-12 gap-10 items-center bg-white rounded-3xl p-6 sm:p-12 shadow-xl shadow-brand-900/5 border border-brand-100 reveal">
-        <!-- 좌측 구조 다이어그램 -->
-        <div class="lg:col-span-5 bg-gradient-to-b from-brand-50 to-white rounded-2xl p-6 border border-brand-100">
-          <div class="text-xs font-extrabold text-brand-500 uppercase tracking-wider mb-3 text-center">STRUCTURE DIAGRAM</div>
-          
-          <!-- CSS & SVG 제품 구조도 -->
-          <div class="relative flex flex-col items-center py-4">
-            <!-- 상단 우산 고정 홀더 -->
-            <div class="w-full max-w-xs bg-white border-2 border-brand-500 rounded-2xl p-4 shadow-md relative z-10">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black text-brand-800 bg-brand-100 px-2.5 py-1 rounded-lg">부품 A</span>
-                <span class="text-xs font-bold text-slate-500">실리콘 논슬립 홀더</span>
-              </div>
-              <p class="text-sm font-bold text-slate-800 mt-2">다양한 굵기의 우산대를 흔들림 없이 고정</p>
-            </div>
-
-            <!-- 연결선 -->
-            <div class="w-1 h-6 bg-brand-500"></div>
-
-            <!-- 중단 각도 조절 관절 -->
-            <div class="w-full max-w-xs bg-brand-500 text-white rounded-2xl p-4 shadow-md relative z-10">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black bg-white text-brand-600 px-2.5 py-1 rounded-lg">부품 B</span>
-                <span class="text-xs font-bold text-brand-100">360° 회전 락킹 관절</span>
-              </div>
-              <p class="text-sm font-bold mt-2">비 오는 방향과 키 높이에 맞춘 자유로운 각도 조절</p>
-            </div>
-
-            <!-- 연결선 -->
-            <div class="w-1 h-6 bg-brand-500"></div>
-
-            <!-- 하단 스트랩 클립 -->
-            <div class="w-full max-w-xs bg-white border-2 border-brand-800 rounded-2xl p-4 shadow-md relative z-10">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black text-white bg-brand-800 px-2.5 py-1 rounded-lg">부품 C</span>
-                <span class="text-xs font-bold text-slate-500">원터치 백팩/어깨 클립</span>
-              </div>
-              <p class="text-sm font-bold text-slate-800 mt-2">백팩 끈, 크로스백, 전용 밴드에 3초 탈부착</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 우측 3단계 작동 원리 -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="flex items-start gap-4 p-5 rounded-2xl bg-brand-50/60 border border-brand-100">
-            <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white font-black text-lg flex items-center justify-center shrink-0 shadow-md">
-              01
-            </div>
-            <div>
-              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">착용 및 거치 (3초 간편 결합)</h3>
-              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                평소 메고 다니는 백팩 어깨끈이나 전용 어깨 스트랩에 고정 클립을 끼우고, 펼친 우산의 기둥을 홀더에 딸깍 고정합니다.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4 p-5 rounded-2xl bg-brand-50/60 border border-brand-100">
-            <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white font-black text-lg flex items-center justify-center shrink-0 shadow-md">
-              02
-            </div>
-            <div>
-              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">맞춤 각도 조절 (바람·키 맞춤 설계)</h3>
-              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                사용자의 신장과 비바람이 불어오는 방향에 따라 다관절 다이얼로 우산 기울기를 손쉽게 조절하고 고정합니다.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4 p-5 rounded-2xl bg-brand-800 text-white shadow-lg">
-            <div class="w-12 h-12 rounded-2xl bg-white text-brand-800 font-black text-lg flex items-center justify-center shrink-0">
-              03
-            </div>
-            <div>
-              <h3 class="text-lg sm:text-xl font-extrabold mb-1">양손 자유 활동 (완벽한 핸즈프리)</h3>
-              <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
-                이제 양손이 완전히 자유로워집니다! 빗속에서도 스마트폰 조작, 커피 들기, 장바구니 운반을 쾌적하게 누리세요.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. 핵심 키워드 3가지 섹션 (Core Keywords) -->
-  <section id="keywords" class="py-20 sm:py-28 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <span class="text-brand-500 font-extrabold text-sm tracking-wider uppercase">CORE VALUES</span>
-        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2 mb-4">
-          프리핸즈가 추구하는 <span class="text-brand-500">3가지 핵심 가치</span>
-        </h2>
-        <p class="text-slate-600 text-base sm:text-lg">
-          누구나 직관적으로 체감할 수 있는 세 가지 키워드로 설계했습니다.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <!-- 키워드 1: 편리한 -->
-        <div class="reveal group relative bg-white border-2 border-brand-100 hover:border-brand-500 rounded-3xl p-8 sm:p-10 text-center transition duration-300 shadow-sm hover:shadow-xl">
-          <div class="w-20 h-20 mx-auto rounded-3xl bg-brand-50 group-hover:bg-brand-500 text-brand-500 group-hover:text-white flex items-center justify-center transition duration-300 mb-6">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <span class="text-xs font-extrabold tracking-widest text-brand-500 uppercase">CONVENIENT</span>
-          <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1 mb-4">편리한</h3>
-          <p class="text-slate-600 leading-relaxed">
-            복잡한 조립 없이 원터치 클립 방식으로 3초 만에 장착하고 분리할 수 있어 바쁜 출퇴근·등하굣길에도 간편합니다.
-          </p>
-        </div>
-
-        <!-- 키워드 2: 유용한 -->
-        <div class="reveal group relative bg-white border-2 border-brand-100 hover:border-brand-500 rounded-3xl p-8 sm:p-10 text-center transition duration-300 shadow-sm hover:shadow-xl" style="transition-delay: 100ms;">
-          <div class="w-20 h-20 mx-auto rounded-3xl bg-brand-50 group-hover:bg-brand-500 text-brand-500 group-hover:text-white flex items-center justify-center transition duration-300 mb-6">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          </div>
-          <span class="text-xs font-extrabold tracking-widest text-brand-500 uppercase">USEFUL</span>
-          <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1 mb-4">유용한</h3>
-          <p class="text-slate-600 leading-relaxed">
-            기존에 사용하던 일반 장우산·접이식 우산과 호환되며, 비가 그친 뒤에는 가방에 작게 접어 휴대할 수 있어 실용적입니다.
-          </p>
-        </div>
-
-        <!-- 키워드 3: 자유로운 -->
-        <div class="reveal group relative bg-white border-2 border-brand-100 hover:border-brand-500 rounded-3xl p-8 sm:p-10 text-center transition duration-300 shadow-sm hover:shadow-xl" style="transition-delay: 200ms;">
-          <div class="w-20 h-20 mx-auto rounded-3xl bg-brand-50 group-hover:bg-brand-500 text-brand-500 group-hover:text-white flex items-center justify-center transition duration-300 mb-6">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <span class="text-xs font-extrabold tracking-widest text-brand-500 uppercase">FREE</span>
-          <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1 mb-4">자유로운</h3>
-          <p class="text-slate-600 leading-relaxed">
-            비 오는 날에도 맑은 날처럼 두 손을 온전히 사용할 수 있어 이동의 제약과 손목 피로에서 완전히 해방됩니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. 타깃 고객 섹션 (For Everyone) -->
-  <section id="target" class="py-20 sm:py-28 bg-brand-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-        <span class="text-brand-500 font-extrabold text-sm tracking-wider uppercase">FOR EVERYONE</span>
-        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2 mb-4">
-          비 오는 날을 겪는 <span class="text-brand-500">모든 사람들</span>을 위해
-        </h2>
-        <p class="text-slate-600 text-base sm:text-lg">
-          학생부터 직장인, 부모님까지 누구의 일상에서든 빛을 발합니다.
-        </p>
-      </div>
-
-      <!-- 타깃 선택 탭 버튼 -->
-      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 reveal" id="targetTabs">
-        <button data-target="student" class="target-tab active px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-brand-500 text-white shadow-md transition">
-          🎒 등하교 학생
-        </button>
-        <button data-target="worker" class="target-tab px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-white text-slate-700 hover:bg-brand-100 border border-brand-100 transition">
-          💼 출퇴근 직장인
-        </button>
-        <button data-target="parent" class="target-tab px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-white text-slate-700 hover:bg-brand-100 border border-brand-100 transition">
-          🛒 장보는 부모님
-        </button>
-        <button data-target="pet" class="target-tab px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-white text-slate-700 hover:bg-brand-100 border border-brand-100 transition">
-          🐶 반려견 산책
-        </button>
-      </div>
-
-      <!-- 타깃 상세 카드 표시 영역 -->
-      <div id="targetDisplay" class="reveal bg-white rounded-3xl p-8 sm:p-12 shadow-lg border border-brand-100 max-w-4xl mx-auto transition-all">
-        <!-- JS로 동적 렌더링 -->
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. 인터랙티브 체험 섹션 (두 손 자유도 비교 시뮬레이터) -->
-  <section id="simulator" class="py-20 sm:py-28 bg-white">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-        <span class="text-brand-500 font-extrabold text-sm tracking-wider uppercase">INTERACTIVE EXPERIENCE</span>
-        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2 mb-4">
-          두 손 자유도 <span class="text-brand-500">비교 시뮬레이터</span>
-        </h2>
-        <p class="text-slate-600 text-base sm:text-lg">
-          버튼을 전환해 비 오는 날 할 수 있는 행동의 차이를 직접 확인해보세요!
-        </p>
-      </div>
-
-      <div class="reveal bg-gradient-to-br from-brand-50 to-white border-2 border-brand-200 rounded-3xl p-6 sm:p-10 shadow-xl">
-        <!-- 모드 전환 토글 컨트롤 -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-10">
-          <button id="btnNormalMode" class="w-full sm:w-auto px-6 py-4 rounded-2xl font-extrabold text-base transition flex items-center justify-center gap-2 bg-slate-200 text-slate-700">
-            <span>☂️ 일반 우산 사용</span>
-          </button>
-          <button id="btnFreehandsMode" class="w-full sm:w-auto px-6 py-4 rounded-2xl font-extrabold text-base transition flex items-center justify-center gap-2 bg-brand-500 text-white shadow-lg shadow-brand-500/30 ring-4 ring-brand-500/20">
-            <span>✨ 프리핸즈 고정장치 사용</span>
-          </button>
-        </div>
-
-        <!-- 시뮬레이터 상태 대시보드 -->
-        <div class="grid md:grid-cols-12 gap-8 items-center">
-          <!-- 좌측 손 상태 시각화 -->
-          <div class="md:col-span-5 bg-white rounded-2xl p-6 border border-brand-100 text-center shadow-sm">
-            <div class="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-4">현재 양손 상태</div>
-            
-            <div class="grid grid-cols-2 gap-4 my-4">
-              <!-- 왼손 상태 -->
-              <div id="leftHandBox" class="p-4 rounded-2xl bg-brand-50 border-2 border-brand-500 transition-all">
-                <div class="text-3xl mb-2" id="leftHandIcon">✋</div>
-                <div class="text-xs font-bold text-slate-500">왼손</div>
-                <div class="text-sm font-black text-brand-600 mt-1" id="leftHandStatus">자유로움!</div>
-              </div>
-              <!-- 오른손 상태 -->
-              <div id="rightHandBox" class="p-4 rounded-2xl bg-brand-50 border-2 border-brand-500 transition-all">
-                <div class="text-3xl mb-2" id="rightHandIcon">🤚</div>
-                <div class="text-xs font-bold text-slate-500">오른손</div>
-                <div class="text-sm font-black text-brand-600 mt-1" id="rightHandStatus">자유로움!</div>
-              </div>
-            </div>
-
-            <!-- 자유도 게이지 바 -->
-            <div class="mt-6 text-left">
-              <div class="flex justify-between text-xs font-extrabold mb-1.5">
-                <span class="text-slate-600">두 손 자유도 지수</span>
-                <span id="freedomPercent" class="text-brand-600">100%</span>
-              </div>
-              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-                <div id="freedomBar" class="h-full bg-brand-500 rounded-full transition-all duration-500" style="width: 100%;"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 우측 행동 가능 여부 리스트 -->
-          <div class="md:col-span-7 space-y-3" id="actionList">
-            <!-- JS로 동적 업데이트 -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. 푸터 -->
-  <footer class="bg-brand-900 text-white py-14">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-white/15 pb-8">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-brand-500 text-white flex items-center justify-center font-black">
-            F
-          </div>
+  <!-- ④ 요금제 -->
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <span class="section-badge" data-i18n="price_badge">PRICING</span>
+      <h2 class="section-title" data-i18n="price_title">합리적인 요금제</h2>
+      <p class="section-desc" data-i18n="price_desc">
+        개인 사용자부터 온 가족, 단체까지 필요에 맞는 플랜을 선택해 보세요.
+      </p>
+      <div class="grid-3">
+        <div class="price-card">
           <div>
-            <div class="text-xl font-extrabold tracking-tight">Freehands <span class="text-brand-200 font-medium">| 프리핸즈</span></div>
-            <div class="text-sm text-brand-200">“비오는날에도 두손은 자유롭게”</div>
+            <div class="price-name" data-i18n="p1_name">스타터 (개인용)</div>
+            <div class="price-amount">19,900원 <span data-i18n="p_once">/ 1회 구매</span></div>
+            <ul class="price-list">
+              <li data-i18n="p1_l1">프리핸즈 기본 우산고정장치 1세트</li>
+              <li data-i18n="p1_l2">일반·접이식 우산 호환 어댑터</li>
+              <li data-i18n="p1_l3">1년 무상 품질 보증</li>
+            </ul>
           </div>
+          <a href="#contact" class="btn-outline" style="text-align:center;" data-i18n="p_btn">선택하기</a>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-6 text-sm text-brand-200 font-medium">
-          <a href="#problem" class="hover:text-white transition">문제점</a>
-          <a href="#solution" class="hover:text-white transition">솔루션</a>
-          <a href="#keywords" class="hover:text-white transition">핵심가치</a>
-          <a href="#target" class="hover:text-white transition">타깃</a>
-          <a href="#simulator" class="hover:text-white transition">체험하기</a>
+        <div class="price-card featured">
+          <span class="popular-badge" data-i18n="p_popular">인기 플랜</span>
+          <div>
+            <div class="price-name" data-i18n="p2_name">프리핸즈 케어 멤버십</div>
+            <div class="price-amount">4,900원 <span data-i18n="p_month">/ 월</span></div>
+            <ul class="price-list">
+              <li data-i18n="p2_l1">본체 무상 제공 및 파손 시 즉시 교체</li>
+              <li data-i18n="p2_l2">방풍 강화 업그레이드 키트 제공</li>
+              <li data-i18n="p2_l3">방수 파우치 및 전용 스트랩 증정</li>
+            </ul>
+          </div>
+          <button class="btn-primary" style="width:100%;" onclick="handleStart()" data-i18n="p_btn">선택하기</button>
         </div>
-      </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs sm:text-sm text-brand-200/80 gap-4 text-center sm:text-left">
-        <p>우산 썼을 때의 불편을 우산 고정장치로 해결하는 스마트 라이프스타일 브랜드</p>
-        <p class="font-semibold text-white/90">학교 창업 · 아이디어 기획 조별 프로젝트 발표용 웹페이지</p>
+        <div class="price-card">
+          <div>
+            <div class="price-name" data-i18n="p3_name">패밀리 패키지 (4인)</div>
+            <div class="price-amount">59,000원 <span data-i18n="p_once">/ 1회 구매</span></div>
+            <ul class="price-list">
+              <li data-i18n="p3_l1">우산고정장치 4세트 (성인·아동 겸용)</li>
+              <li data-i18n="p3_l2">맞춤형 컬러 스트랩 4종 포함</li>
+              <li data-i18n="p3_l3">2년 무상 A/S 및 우선 고객 지원</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn-outline" style="text-align:center;" data-i18n="p_btn">선택하기</a>
+        </div>
       </div>
     </div>
+  </section>
+
+  <!-- ⑤ 문의하기 -->
+  <section id="contact">
+    <div class="container">
+      <div style="text-align:center; margin-bottom: 32px;">
+        <span class="section-badge" data-i18n="cont_badge">CONTACT</span>
+        <h2 class="section-title" data-i18n="cont_title">문의하기</h2>
+        <p class="section-desc" style="margin: 0 auto;" data-i18n="cont_desc">
+          제품 구매, 단체 제휴, 궁금한 점이 있다면 언제든 메시지를 남겨주세요.
+        </p>
+      </div>
+
+      <div class="contact-box">
+        <form onsubmit="handleContact(event)">
+          <div class="form-group">
+            <label for="userName" data-i18n="f_name">이름</label>
+            <input type="text" id="userName" required placeholder="홍길동" />
+          </div>
+          <div class="form-group">
+            <label for="userEmail" data-i18n="f_email">이메일</label>
+            <input type="email" id="userEmail" required placeholder="freehands@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="userMsg" data-i18n="f_msg">문의 내용</label>
+            <textarea id="userMsg" rows="4" required placeholder="문의하실 내용을 적어주세요."></textarea>
+          </div>
+          <button type="submit" class="submit-btn" data-i18n="f_submit">문의 보내기</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>프리핸즈 (Freehands)</strong>
+    <p data-i18n="footer_slogan">“비오는날에도 두손은 자유롭게” | 우산썼을 때의 불편을 우산고정장치로 해결</p>
   </footer>
 
-  <!-- JavaScript 상호작용 로직 -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. 모바일 메뉴 토글
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const mobileMenu = document.getElementById('mobileMenu');
-      const mobileLinks = document.querySelectorAll('.mobile-link');
+    let currentLang = "ko";
 
-      mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-
-      mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-        });
-      });
-
-      // 2. 스크롤 등장 애니메이션 (IntersectionObserver)
-      const revealElements = document.querySelectorAll('.reveal');
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-          }
-        });
-      }, { threshold: 0.12 });
-
-      revealElements.forEach(el => revealObserver.observe(el));
-
-      // 3. 타깃 고객 시나리오 탭 데이터 및 전환
-      const targetData = {
-        student: {
-          badge: 'STUDENT SCENARIO',
-          emoji: '🎒',
-          title: '전공 서적과 태블릿을 들고 등하교하는 학생',
-          before: '백팩을 메고 한 손엔 전공 책, 다른 한 손엔 우산을 드느라 버스 카드를 꺼내거나 급한 공지를 확인하기가 너무 힘듭니다.',
-          after: '백팩 어깨끈에 프리핸즈 고정장치를 장착해 두 손으로 태블릿·교재를 안정적으로 들고 교통카드도 여유롭게 찍을 수 있습니다.'
-        },
-        worker: {
-          badge: 'OFFICE WORKER SCENARIO',
-          emoji: '💼',
-          title: '모닝 커피와 서류 가방을 든 출퇴근 직장인',
-          before: '서류 가방과 테이크아웃 커피를 동시에 들고 우산까지 쓰려니 옷소매가 다 젖고 출근길부터 손목이 뻐근합니다.',
-          after: '출근길 내내 양손이 자유로워 따뜻한 커피를 마시며 스마트폰으로 오늘의 일정을 쾌적하게 확인할 수 있습니다.'
-        },
-        parent: {
-          badge: 'FAMILY & SHOPPING SCENARIO',
-          emoji: '🛒',
-          title: '양손 가득 장바구니를 든 부모님 · 유모차 보호자',
-          before: '마트에서 장을 본 뒤 무거운 봉투 두 개와 우산을 함께 들 수 없어 비를 맞거나 여러 번 나눠 옮겨야 합니다.',
-          after: '우산을 어깨에 고정하고 양손으로 장바구니를 균형 있게 들거나, 유모차 손잡이를 두 손으로 안전하게 잡을 수 있습니다.'
-        },
-        pet: {
-          badge: 'PET WALKING SCENARIO',
-          emoji: '🐶',
-          title: '비 오는 날에도 반려견과 산책하는 견주',
-          before: '한 손은 우산, 한 손은 리드줄을 잡다 보니 배변 봉투를 처리하거나 간식을 줄 때 우산을 내려놓아야 합니다.',
-          after: '두 손으로 리드줄을 안전하게 제어하고 배변 처리도 깔끔하게 해결할 수 있어 견주와 반려견 모두 안전합니다.'
-        }
-      };
-
-      const targetDisplay = document.getElementById('targetDisplay');
-      const targetTabs = document.querySelectorAll('.target-tab');
-
-      function renderTarget(key) {
-        const item = targetData[key];
-        targetDisplay.innerHTML = `
-          <div class="flex flex-col md:flex-row items-center gap-8">
-            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-brand-50 border border-brand-100 flex items-center justify-center text-5xl sm:text-6xl shrink-0">
-              ${item.emoji}
-            </div>
-            <div class="flex-1 text-center md:text-left">
-              <span class="text-xs font-extrabold text-brand-500 tracking-wider">${item.badge}</span>
-              <h3 class="text-2xl font-black text-slate-900 mt-1 mb-5">${item.title}</h3>
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                  <div class="text-xs font-extrabold text-slate-500 mb-1">기존 불편함 (Before)</div>
-                  <p class="text-sm text-slate-600 leading-relaxed">${item.before}</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-brand-50 border border-brand-200">
-                  <div class="text-xs font-extrabold text-brand-600 mb-1">프리핸즈 도입 후 (After)</div>
-                  <p class="text-sm text-slate-800 font-medium leading-relaxed">${item.after}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
+    const translations = {
+      ko: {
+        nav_problem: "해결하는 불편",
+        nav_features: "서비스 기능",
+        nav_pricing: "요금제",
+        nav_contact: "문의하기",
+        kw1: "#편리한",
+        kw2: "#유용한",
+        kw3: "#자유로운",
+        hero_slogan: "“비오는날에도 두손은 자유롭게”",
+        hero_sub: "우산을 썼을 때의 불편함을 인체공학적 우산고정장치로 해결합니다. 남녀노소 모든 사람들의 비 오는 일상을 더 가볍고 자유롭게 바꿉니다.",
+        btn_start: "시작하기",
+        btn_learn: "기능 살펴보기",
+        prob_badge: "PROBLEM",
+        prob_title: "우리가 해결하는 불편",
+        prob_desc: "비 오는 날 한 손으로 우산대를 계속 쥐고 있어야 해서 생기는 일상의 제약을 해결합니다.",
+        prob1_t: "짐을 들기 어려운 한 손 제약",
+        prob1_d: "가방, 장바구니, 유모차, 책가방을 들고 이동할 때 우산까지 손으로 잡아야 해 이동이 번거롭습니다.",
+        prob2_t: "스마트폰 및 양손 작업 불가",
+        prob2_d: "길 찾기, 결제, 메시지 확인 등 스마트폰을 쓰거나 두 손을 동시에 사용해야 할 때마다 우산이 흔들립니다.",
+        prob3_t: "장시간 파지로 인한 손목 피로",
+        prob3_d: "바람이 불거나 오래 걸을 때 우산 손잡이를 꽉 쥐느라 손과 팔에 피로가 쉽게 쌓입니다.",
+        feat_badge: "FEATURES",
+        feat_title: "프리핸즈 핵심 기능 3가지",
+        feat_desc: "모든 사람들이 쉽고 안전하게 사용할 수 있도록 설계된 우산고정장치 솔루션입니다.",
+        feat1_tag: "편리한 (Convenient)",
+        feat1_t: "원터치 3초 탈부착 클램프",
+        feat1_d: "기존에 가지고 있는 일반 장우산·접이식 우산에 도구 없이 3초 만에 단단하게 결합되고 분리됩니다.",
+        feat2_tag: "유용한 (Useful)",
+        feat2_t: "360도 각도·높이 자유 조절",
+        feat2_d: "비바람 방향과 사용자 키에 맞춰 우산 각도와 높이를 손쉽게 고정해 비를 빈틈없이 막아줍니다.",
+        feat3_tag: "자유로운 (Free)",
+        feat3_t: "초경량 양손 해방 스트랩 구조",
+        feat3_d: "가방 어깨끈이나 전용 하네스에 무게를 분산시켜 두 손이 완전히 자유로운 상태로 활동할 수 있습니다.",
+        price_badge: "PRICING",
+        price_title: "합리적인 요금제",
+        price_desc: "개인 사용자부터 온 가족, 단체까지 필요에 맞는 플랜을 선택해 보세요.",
+        p_once: "/ 1회 구매",
+        p_month: "/ 월",
+        p_popular: "인기 플랜",
+        p_btn: "선택하기",
+        p1_name: "스타터 (개인용)",
+        p1_l1: "프리핸즈 기본 우산고정장치 1세트",
+        p1_l2: "일반·접이식 우산 호환 어댑터",
+        p1_l3: "1년 무상 품질 보증",
+        p2_name: "프리핸즈 케어 멤버십",
+        p2_l1: "본체 무상 제공 및 파손 시 즉시 교체",
+        p2_l2: "방풍 강화 업그레이드 키트 제공",
+        p2_l3: "방수 파우치 및 전용 스트랩 증정",
+        p3_name: "패밀리 패키지 (4인)",
+        p3_l1: "우산고정장치 4세트 (성인·아동 겸용)",
+        p3_l2: "맞춤형 컬러 스트랩 4종 포함",
+        p3_l3: "2년 무상 A/S 및 우선 고객 지원",
+        cont_badge: "CONTACT",
+        cont_title: "문의하기",
+        cont_desc: "제품 구매, 단체 제휴, 궁금한 점이 있다면 언제든 메시지를 남겨주세요.",
+        f_name: "이름",
+        f_email: "이메일",
+        f_msg: "문의 내용",
+        f_submit: "문의 보내기",
+        footer_slogan: "“비오는날에도 두손은 자유롭게” | 우산썼을 때의 불편을 우산고정장치로 해결"
+      },
+      en: {
+        nav_problem: "Problems Solved",
+        nav_features: "Features",
+        nav_pricing: "Pricing",
+        nav_contact: "Contact",
+        kw1: "#Convenient",
+        kw2: "#Useful",
+        kw3: "#Free",
+        hero_slogan: "“Keep Both Hands Free Even on Rainy Days”",
+        hero_sub: "We solve the inconvenience of holding an umbrella with our ergonomic umbrella holder—making rainy days effortless and hands-free for everyone.",
+        btn_start: "Get Started",
+        btn_learn: "Explore Features",
+        prob_badge: "PROBLEM",
+        prob_title: "Inconveniences We Solve",
+        prob_desc: "We eliminate everyday struggles caused by holding an umbrella handle with one hand.",
+        prob1_t: "Difficulty Carrying Bags & Items",
+        prob1_d: "Holding a bag, groceries, stroller, or backpack while gripping an umbrella restricts your movement.",
+        prob2_t: "Hard to Use Phones or Both Hands",
+        prob2_d: "Checking maps, paying, or texting becomes unstable when one hand is occupied by an umbrella.",
+        prob3_t: "Wrist Fatigue from Long Gripping",
+        prob3_d: "Holding an umbrella tightly against wind or during long walks causes hand and arm fatigue.",
+        feat_badge: "FEATURES",
+        feat_title: "3 Core Service Features",
+        feat_desc: "An umbrella mounting solution designed to be safe and simple for everyone.",
+        feat1_tag: "Convenient",
+        feat1_t: "One-Touch 3-Second Clamp",
+        feat1_d: "Attaches and detaches firmly to any standard or folding umbrella in 3 seconds without tools.",
+        feat2_tag: "Useful",
+        feat2_t: "360° Angle & Height Adjustment",
+        feat2_d: "Easily locks the angle and height to match your posture and block wind-driven rain.",
+        feat3_tag: "Free",
+        feat3_t: "Ultralight Hands-Free Strap System",
+        feat3_d: "Distributes weight evenly onto backpack straps or a harness so both hands stay completely free.",
+        price_badge: "PRICING",
+        price_title: "Simple & Fair Pricing",
+        price_desc: "Choose the right plan for individuals, families, or groups.",
+        p_once: "/ one-time",
+        p_month: "/ month",
+        p_popular: "Most Popular",
+        p_btn: "Choose Plan",
+        p1_name: "Starter (Individual)",
+        p1_l1: "1 Freehands Umbrella Holder Set",
+        p1_l2: "Universal Standard & Folding Adapter",
+        p1_l3: "1-Year Free Warranty",
+        p2_name: "Freehands Care Membership",
+        p2_l1: "Free Device & Instant Damage Replacement",
+        p2_l2: "Windproof Upgrade Kit Included",
+        p2_l3: "Waterproof Pouch & Custom Strap",
+        p3_name: "Family Pack (For 4)",
+        p3_l1: "4 Umbrella Holder Sets (Adults & Kids)",
+        p3_l2: "4 Custom Color Straps Included",
+        p3_l3: "2-Year Warranty & Priority Support",
+        cont_badge: "CONTACT",
+        cont_title: "Contact Us",
+        cont_desc: "Have questions about orders or partnerships? Leave us a message anytime.",
+        f_name: "Name",
+        f_email: "Email",
+        f_msg: "Message",
+        f_submit: "Send Inquiry",
+        footer_slogan: "“Keep Both Hands Free Even on Rainy Days” | Solving umbrella inconvenience with Freehands"
       }
+    };
 
-      targetTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          targetTabs.forEach(t => {
-            t.classList.remove('bg-brand-500', 'text-white', 'shadow-md');
-            t.classList.add('bg-white', 'text-slate-700', 'border', 'border-brand-100');
-          });
-          tab.classList.remove('bg-white', 'text-slate-700', 'border', 'border-brand-100');
-          tab.classList.add('bg-brand-500', 'text-white', 'shadow-md');
-          renderTarget(tab.dataset.target);
-        });
-      });
+    function toggleLanguage() {
+      currentLang = currentLang === "ko" ? "en" : "ko";
+      document.documentElement.lang = currentLang;
+      document.getElementById("langToggle").textContent = currentLang === "ko" ? "English" : "한국어";
 
-      // 초기 타깃 렌더링
-      renderTarget('student');
-
-      // 4. 인터랙티브 시뮬레이터 로직
-      const btnNormalMode = document.getElementById('btnNormalMode');
-      const btnFreehandsMode = document.getElementById('btnFreehandsMode');
-      const leftHandBox = document.getElementById('leftHandBox');
-      const rightHandBox = document.getElementById('rightHandBox');
-      const leftHandIcon = document.getElementById('leftHandIcon');
-      const rightHandIcon = document.getElementById('rightHandIcon');
-      const leftHandStatus = document.getElementById('leftHandStatus');
-      const rightHandStatus = document.getElementById('rightHandStatus');
-      const freedomPercent = document.getElementById('freedomPercent');
-      const freedomBar = document.getElementById('freedomBar');
-      const actionList = document.getElementById('actionList');
-
-      function updateSimulator(mode) {
-        const isFreehands = mode === 'freehands';
-
-        if (isFreehands) {
-          // 버튼 스타일 활성화
-          btnFreehandsMode.className = 'w-full sm:w-auto px-6 py-4 rounded-2xl font-extrabold text-base transition flex items-center justify-center gap-2 bg-brand-500 text-white shadow-lg shadow-brand-500/30 ring-4 ring-brand-500/20';
-          btnNormalMode.className = 'w-full sm:w-auto px-6 py-4 rounded-2xl font-extrabold text-base transition flex items-center justify-center gap-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
-
-          // 양손 상태 업데이트
-          leftHandBox.className = 'p-4 rounded-2xl bg-brand-50 border-2 border-brand-500 transition-all';
-          leftHandIcon.textContent = '✋';
-          leftHandStatus.textContent = '자유로움!';
-          leftHandStatus.className = 'text-sm font-black text-brand-600 mt-1';
-
-          rightHandBox.className = 'p-4 rounded-2xl bg-brand-50 border-2 border-brand-500 transition-all';
-          rightHandIcon.textContent = '🤚';
-          rightHandStatus.textContent = '자유로움!';
-          rightHandStatus.className = 'text-sm font-black text-brand-600 mt-1';
-
-          freedomPercent.textContent = '100% (완벽한 양손 자유)';
-          freedomPercent.className = 'text-brand-600';
-          freedomBar.style.width = '100%';
-          freedomBar.className = 'h-full bg-brand-500 rounded-full transition-all duration-500';
-        } else {
-          // 일반 우산 모드
-          btnNormalMode.className = 'w-full sm:w-auto px-6 py-4 rounded-2xl font-extrabold text-base transition flex items-center justify-center gap-2 bg-slate-800 text-white shadow-lg ring-4 ring-slate-800/20';
-          btnFreehandsMode.className = 'w-full sm:w-auto px-6 py-4 rounded-2xl font-extrabold text-base transition flex items-center justify-center gap-2 bg-white text-brand-600 border border-brand-200 hover:bg-brand-50';
-
-          leftHandBox.className = 'p-4 rounded-2xl bg-slate-100 border-2 border-slate-300 transition-all';
-          leftHandIcon.textContent = '✊';
-          leftHandStatus.textContent = '우산 고정 중';
-          leftHandStatus.className = 'text-sm font-black text-slate-600 mt-1';
-
-          rightHandBox.className = 'p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 transition-all';
-          rightHandIcon.textContent = '🤏';
-          rightHandStatus.textContent = '단독 작업 한계';
-          rightHandStatus.className = 'text-sm font-black text-amber-700 mt-1';
-
-          freedomPercent.textContent = '35% (한 손 제한됨)';
-          freedomPercent.className = 'text-slate-600';
-          freedomBar.style.width = '35%';
-          freedomBar.className = 'h-full bg-slate-500 rounded-full transition-all duration-500';
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
         }
+      });
+    }
 
-        // 행동 카드 리스트 업데이트
-        const actions = [
-          {
-            icon: '☕',
-            title: '테이크아웃 커피 & 음료 들기',
-            freeText: '한 손엔 커피, 다른 손엔 간식까지 여유롭게 이동 가능',
-            normalText: '우산과 커피를 동시에 들면 다른 물건은 전혀 들 수 없음',
-            ok: isFreehands
-          },
-          {
-            icon: '📱',
-            title: '두 손으로 스마트폰 타이핑 · 길 찾기',
-            freeText: '걸으면서도 안정적인 두 손 타이핑 및 화면 확인 가능',
-            normalText: '한 손 조작이 불편해 우산을 어깨에 끼우다 비를 맞음',
-            ok: isFreehands
-          },
-          {
-            icon: '🛍️',
-            title: '양손에 장바구니 · 전공 서적 운반',
-            freeText: '무게를 양손으로 분산시켜 무거운 짐도 안전하게 운반',
-            normalText: '한 손에만 짐이 쏠려 손목 피로가 급격히 증가함',
-            ok: isFreehands
-          }
-        ];
+    function handleStart() {
+      alert(
+        currentLang === "ko"
+          ? "프리핸즈(Freehands) 사전 예약 신청 페이지로 연결됩니다! 곧 출시됩니다."
+          : "Welcome to Freehands! Pre-orders are launching soon."
+      );
+      document.getElementById("pricing").scrollIntoView({ behavior: "smooth" });
+    }
 
-        actionList.innerHTML = actions.map(act => `
-          <div class="flex items-center justify-between p-4 rounded-2xl border ${act.ok ? 'bg-white border-brand-200 shadow-sm' : 'bg-slate-50 border-slate-200'} transition-all">
-            <div class="flex items-center gap-3.5">
-              <span class="text-2xl">${act.icon}</span>
-              <div>
-                <div class="font-extrabold text-slate-900 text-sm sm:text-base">${act.title}</div>
-                <div class="text-xs sm:text-sm ${act.ok ? 'text-brand-600 font-medium' : 'text-slate-500'} mt-0.5">
-                  ${act.ok ? act.freeText : act.normalText}
-                </div>
-              </div>
-            </div>
-            <span class="px-3 py-1 rounded-full text-xs font-black shrink-0 ml-2 ${act.ok ? 'bg-brand-100 text-brand-700' : 'bg-slate-200 text-slate-600'}">
-              ${act.ok ? '가능 ✔' : '불편 ✖'}
-            </span>
-          </div>
-        `).join('');
-      }
-
-      btnNormalMode.addEventListener('click', () => updateSimulator('normal'));
-      btnFreehandsMode.addEventListener('click', () => updateSimulator('freehands'));
-
-      // 초기 시뮬레이터 상태 설정
-      updateSimulator('freehands');
-    });
+    function handleContact(e) {
+      e.preventDefault();
+      const name = document.getElementById("userName").value;
+      alert(
+        currentLang === "ko"
+          ? `${name}님, 프리핸즈에 문의가 정상적으로 접수되었습니다!`
+          : `Thank you, ${name}! Your inquiry has been received by Freehands.`
+      );
+      e.target.reset();
+    }
   </script>
 </body>
 </html>
